@@ -1,0 +1,65 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: aliceblue;
+}
+.landingPageContainer{
+  width:100vw;
+  height:100vh;
+  background: linear-gradient(
+    to right,
+    #000c14,#001326,#062749
+  );
+}
+
+.landingPageContainer nav{
+  padding-inline: 2rem;
+  padding-block: 2rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.landingPageContainer nav h2{
+  color: green;
+  font-size: 3rem;
+  font-weight: bolder;
+}
+
+.landingPageContainer nav .navlist{
+  display: flex;
+  gap:3rem;
+  cursor: pointer;
+  font-size: 1.6rem;
+}
+
+.landingmaincontainer{
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 3rem;
+  height: 80vh;
+  align-items: center;
+}
+
+.landingmaincontainer .context{
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.landingmaincontainer > div:nth-child(1) div[role='button']{
+  margin-top: 20px;
+  background: green; 
+  width: fit-content;
+  padding: 1rem;
+  border-radius: 30px;
+}
+
+.landingmaincontainer > div:nth-child(1) div[role='button'] a{
+  text-decoration: none;
+}
+
+.landingmaincontainer .videoimage img{
+  height: 70vh;
+  width:100%;
+  
+}
