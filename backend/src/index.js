@@ -17,7 +17,7 @@ const userRouter=require("./Routes/useroutes.js");//take to user route
 const app = express();
 const server=createServer(app);
 const io=connectToSocket(server);
-
+const mongourl=process.env.dburl;
 
 app.use(cors());
 app.use(express.json({limit:"40kb"}));
@@ -27,7 +27,7 @@ app.use(express.urlencoded({limit:"40kb",extended:true}));
 
 
 async function main(){
-    await mongoose.connect(dburl);
+    await mongoose.connect(mongourl);
 }
 main().then(() => {
     console.log('Connected to Database');
