@@ -4,9 +4,9 @@
   "description": "A web Video call with peer to peer arc",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon src/index.js",
-    "start": "node src/index.js",
-    "prod": "pm2 src/index.js"
+    "dev": "nodemon index.js",
+    "start": "node index.js",
+    "prod": "pm2 index.js"
   },
   "author": "Lokesh Dashore",
   "license": "ISC",

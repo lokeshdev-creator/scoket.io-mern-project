@@ -3,6 +3,7 @@ const User=require("../Models/user_model");
 const bcrypt=require("bcrypt");
 const jwt=require("jsonwebtoken");
 const crypto=require("crypto");
+const http=require("http-status");
 
 module.exports.register = async(req,res)=>{
     const {name,username,password}=req.body;
@@ -18,7 +19,7 @@ module.exports.register = async(req,res)=>{
             password:hashedPassword
         })
         await newuser.save();
-        return res.json({message:"user Registred"})
+        return res.status(http.status.CREATED).json({message:"user Registred"})
     }catch(err){
         return res.json({message:`Something went wrong ${err}`});
     }
@@ -26,6 +27,7 @@ module.exports.register = async(req,res)=>{
 
 
 module.exports.Login = async(req,res)=>{
+    console.log(req.body);
     const {username,password}=req.body;
     try{
       const isuser=await User.findOne({username});
@@ -38,7 +40,7 @@ module.exports.Login = async(req,res)=>{
         let token=crypto.randomBytes(20).toString("hex");
         isuser.token = token;
         await isuser.save();
-        return res.status(200).json({token:token})
+        return res.status(http.status.FOUND).json({token:token})
     } 
     return res.status(401).json({message:"Invalid credentials"})
     }catch(err){

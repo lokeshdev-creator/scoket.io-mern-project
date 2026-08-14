@@ -11,7 +11,7 @@ export default function LandingPage(){
                 <div className="navlist">
                     <p>Join as Guest</p>
                     <p>Register</p>
-                    <div role="button">Login</div>
+                    <div>Login</div>
                 </div>
             </nav>
 
@@ -20,7 +20,7 @@ export default function LandingPage(){
                     <h1><span style={{color:"green"}}>Connect</span> with your loved Ones</h1>
                     <p>meet's and family gathering by BatChit On One click</p>
                     <div role="button">
-                        <Link to={"/home"}>Get Started</Link>
+                        <Link to={"/auth"}>Get Started</Link>
                     </div>
                 </div>
                 <div className="videoimage">

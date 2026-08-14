@@ -1,18 +1,16 @@
-if(process.env.NODE_ENV != "production"){
-    require('dotenv').config({path: require('path').resolve(__dirname, '../.env') });
-}
+
+    require('dotenv').config();
 
 
 const express=require("express");
 const mongoose=require("mongoose");
 const cors=require("cors");
-const dburl = "REMOVED_SECRET";
 const port=process.env.PORT || 8000;
 const status =require("http-status");
 const { Server }=require("socket.io");
 const {createServer}=require("node:http");
-const {connectToSocket} = require("./controllers/scoketManger")
-const userRouter=require("./Routes/useroutes.js");//take to user route 
+const {connectToSocket} = require("./src/controllers/scoketManger.js")
+const userRouter=require("./src/Routes/useroutes.js");//take to user route 
 //socket.io server steup connect socket.io to app server
 const app = express();
 const server=createServer(app);

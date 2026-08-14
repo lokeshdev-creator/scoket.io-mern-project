@@ -9,7 +9,7 @@ module.exports.connectToSocket = (server)=>{
      const io = new Server(server,{
           cors:{
                origin: "*",
-               mmethods:["GET","POST"],
+               methods:["GET","POST"],
                allowedHeaders:["*"],
                credentials: true
           }
